@@ -1,0 +1,5 @@
+aws_region = "eu-north-1"
+cluster_name = "retailmart-eks"
+vpc_cidr = "10.40.0.0/16"
+availability_zones = ["eu-north-1a", "eu-north-1b"]
+cluster_admin_cidr = "REPLACE_WITH_YOUR_PUBLIC_IP/32"

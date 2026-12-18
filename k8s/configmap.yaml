@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retailmart-config
+  namespace: retailmart
+data:
+  APP_ENV: "practice"

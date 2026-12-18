@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retailmart
+  namespace: retailmart
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: retailmart
+  template:
+    metadata:
+      labels:
+        app: retailmart
+    spec:
+      containers:
+        - name: retailmart
+          image: REPLACE_WITH_ECR_REPOSITORY_URI:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: retailmart-config
+                  key: APP_ENV
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

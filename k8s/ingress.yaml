@@ -1,0 +1,21 @@
+# Template only: install AWS Load Balancer Controller and configure its IAM role first.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: retailmart-ingress
+  namespace: retailmart
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: retailmart-service
+                port:
+                  number: 80
